@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a1f">
+<title>Merry Christmas, Nana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0f2a1f;--green2:#173a2b;--gold:#d4b06a;--gold2:#f1dca6;--cream:#f7f0e2;--red:#8e1f2d;--ink:#1d241f}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%, #1d4433 0%, var(--green) 55%, #0a1d15 100%);color:var(--cream);
+       font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:22px 16px 48px}
+  header{text-align:center;margin:4px 0 16px}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(38px,9vw,64px);margin:6px 0 2px;color:var(--gold2);line-height:1.05}
+  .sub{margin:4px 0 0;color:#e6dcc6;font-size:16px}
+  .divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 18px;color:var(--gold)}
+  .divider span{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .frame{position:relative;border-radius:10px;padding:10px;background:linear-gradient(145deg,#e8c983,#a67c33 35%,#f0d79a 55%,#8c6526 80%,#d9b468);
+         box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 0 0 2px rgba(80,55,15,.6)}
+  .frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:4px;border:6px solid #f4ecdc}
+  .controls{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+  button,.btn{font:600 16px "Source Sans 3",-apple-system,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+        background:var(--gold);color:#2a1d08;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+  button.ghost{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .hint{text-align:center;color:#cdbf9f;font-size:14px;margin:6px 0 0}
+  section.gallery{margin-top:38px}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;text-align:center;margin:0 0 4px;color:var(--gold2)}
+  .gcount{text-align:center;color:#cdbf9f;margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+  .card{background:#fbf7ee;border-radius:8px;padding:8px 8px 10px;box-shadow:0 8px 20px rgba(0,0,0,.35);color:var(--ink)}
+  .card button.thumb{display:block;width:100%;padding:0;border-radius:4px;background:#e9e1d0;overflow:hidden;min-height:0}
+  .card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 2px}
+  .card .num{font-size:14px;color:#5b5142}
+  .card a.dl{font-size:14px;font-weight:600;color:#6b4a12;text-decoration:none;padding:6px 10px;border-radius:999px;background:#f1e4c6}
+  .all{display:flex;justify-content:center;margin:22px 0 0}
+  footer{margin-top:40px;text-align:center;color:#b9ab8a;font-size:13px;line-height:1.5}
+  footer details{margin-top:8px}
+  footer summary{cursor:pointer;color:#cdbf9f}
+  footer ul{text-align:left;display:inline-block;padding-left:18px;margin:8px 0}
+  footer a{color:#e3cf9c}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:#050a08;display:none;flex-direction:column;z-index:50;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .lb.open{display:flex}
+  .lb .top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;color:var(--gold2)}
+  .lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 6px}
+  .lb img{max-width:100%;max-height:100%;object-fit:contain;border:5px solid #f4ecdc;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .lb .bottom{display:flex;justify-content:center;gap:10px;padding:12px}
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:26px;padding:0;justify-content:center}
+  .lb .prev{left:8px}.lb .next{right:8px}
+  .lb .close,.lb .icon{background:transparent;color:var(--gold2);box-shadow:inset 0 0 0 1.5px var(--gold);padding:8px 14px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#f7f0e2;color:#1d241f;padding:10px 16px;border-radius:10px;display:none;z-index:80;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A Christmas gift for you</div>
+    <h1>Merry Christmas, Nana</h1>
+    <p class="sub">Our living doorway movie, and every photo from our Christmas shoot.</p>
+    <div class="divider"><span></span>&#10052;<span></span></div>
+  </header>
+
+  <div class="frame">
+    <video id="movie" src="video/doorway_movie.mp4" poster="video/poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+  </div>
+  <div class="controls">
+    <button id="sound" class="ghost" type="button" aria-pressed="false">&#128264; Turn sound on</button>
+    <button id="replay" class="ghost" type="button">&#8635; Replay from start</button>
+  </div>
+  <p class="hint">The movie plays on a loop. Tap "Turn sound on" for the music.</p>
+
+  <section class="gallery" id="gallery">
+    <h2>Our Christmas Photos</h2>
+    <p class="gcount" id="gcount"></p>
+    <div class="grid" id="grid"></div>
+    <div class="all"><a class="btn" id="dlall" href="downloads/Christmas_Photos.zip" download="Christmas_Photos.zip">&#11015; Download all photos</a></div>
+    <p class="hint">Tap a photo to see it full size. On iPhone, if a photo opens instead of saving, touch and hold it and choose "Save to Photos".</p>
+  </section>
+
+  <footer>
+    Sample page made with free stock photos until the real family photos are ready.
+    <details><summary>Photo credits</summary><ul id="credits"></ul></details>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="top"><span id="lbcount"></span><button class="close" id="lbclose" type="button">Close</button></div>
+  <div class="stage">
+    <button class="nav prev" id="lbprev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img id="lbimg" alt="Full size photo">
+    <button class="nav next" id="lbnext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+  <div class="bottom"><button id="lbdl" type="button">&#11015; Download this photo</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PHOTOS = Array.from({length: 12}, (_, i) => "photo_" + String(i + 1).padStart(2, "0") + ".jpg");
+const CREDITS = [{"text": "Photo 1: bradleypjohnson (CC BY 2.0)", "url": "https://www.flickr.com/photos/bradleypjohnson/15496056593"}, {"text": "Photo 2: Jen Knoedl (CC BY 2.0)", "url": "https://www.flickr.com/photos/40648063@N06/11124625784"}, {"text": "Photo 3: bradleypjohnson (CC BY 2.0)", "url": "https://www.flickr.com/photos/bradleypjohnson/16115022622"}, {"text": "Photo 4: Rich Bowen (CC BY 2.0)", "url": "https://www.flickr.com/photos/rbowen/3698292266"}, {"text": "Photo 5: bradleypjohnson (CC BY 2.0)", "url": "https://www.flickr.com/photos/bradleypjohnson/15493430094"}, {"text": "Photo 6: Rich Bowen (CC BY 2.0)", "url": "https://www.flickr.com/photos/rbowen/3698290062"}, {"text": "Photo 7: Rich Bowen (CC BY 2.0)", "url": "https://www.flickr.com/photos/rbowen/3697480079"}, {"text": "Photo 8: Rich Bowen (CC BY 2.0)", "url": "https://www.flickr.com/photos/rbowen/3697475103"}, {"text": "Photo 9: U.S. Army Materiel Command (CC BY 2.0)", "url": "https://www.flickr.com/photos/armymaterielcommand/52114989419"}, {"text": "Photo 10: Team Tunua (Public Domain Mark)", "url": "https://www.flickr.com/photos/186532740@N06/49399632516"}, {"text": "Photo 11: Julie McNulty (Public Domain Mark)", "url": "https://www.flickr.com/photos/julesmcnult/24585336567"}, {"text": "Photo 12: Paul Schultz (CC BY 2.0)", "url": "https://www.flickr.com/photos/pasfam/27089907683"}, {"text": "Photo 13: Paul Schultz (CC BY 2.0)", "url": "https://www.flickr.com/photos/pasfam/236562722"}, {"text": "Photo 14: Eric Chan (CC BY 2.0)", "url": "https://www.flickr.com/photos/maveric2003/79007085"}, {"text": "Photo 15: Casey Fleser (CC BY 2.0)", "url": "https://www.flickr.com/photos/somegeekintn/77018045"}];
+
+const grid = document.getElementById("grid");
+document.getElementById("gcount").textContent = PHOTOS.length + " photos from the shoot";
+PHOTOS.forEach((f, i) => {
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = '<button class="thumb" type="button" aria-label="Open photo ' + (i+1) + '"><img loading="lazy" src="photos/thumb_' + f + '" alt="Christmas photo ' + (i+1) + '"></button>' +
+    '<div class="row"><span class="num">Photo ' + (i+1) + '</span><a class="dl" href="photos/' + f + '" download="Christmas_Photo_' + String(i+1).padStart(2,"0") + '.jpg">Download</a></div>';
+  card.querySelector(".thumb").addEventListener("click", () => openLb(i));
+  card.querySelector("a.dl").addEventListener("click", (e) => saveFile(e, "photos/" + f, "Christmas_Photo_" + String(i+1).padStart(2,"0") + ".jpg"));
+  grid.appendChild(card);
+});
+const cr = document.getElementById("credits");
+CREDITS.forEach(c => { const li = document.createElement("li"); const a = document.createElement("a"); a.href = c.url; a.textContent = c.text; a.rel = "noopener"; li.appendChild(a); cr.appendChild(li); });
+
+// Movie controls
+const v = document.getElementById("movie"), sound = document.getElementById("sound");
+sound.addEventListener("click", () => {
+  v.muted = !v.muted;
+  sound.setAttribute("aria-pressed", String(!v.muted));
+  sound.innerHTML = v.muted ? "&#128264; Turn sound on" : "&#128263; Turn sound off";
+  if (!v.muted) v.play().catch(() => {});
+});
+document.getElementById("replay").addEventListener("click", () => { v.currentTime = 0; v.play().catch(() => {}); });
+v.play().catch(() => {});
+
+// Saving: on phones use the share sheet (Save Image / Save to Files) when available.
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500); }
+async function saveFile(e, url, name){
+  const isTouch = matchMedia("(pointer: coarse)").matches;
+  if (!(isTouch && navigator.canShare)) return; // normal download link
+  e.preventDefault();
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], name, {type: blob.type || "application/octet-stream"});
+    if (navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
+  } catch (err) { if (err && err.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById("dlall").addEventListener("click", (e) => saveFile(e, "downloads/Christmas_Photos.zip", "Christmas_Photos.zip"));
+
+// Lightbox
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbdl = document.getElementById("lbdl");
+let cur = 0;
+function show(i){
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const f = PHOTOS[cur];
+  lbimg.src = "photos/" + f;
+  lbdl.dataset.url = "photos/" + f; lbdl.dataset.name = "Christmas_Photo_" + String(cur+1).padStart(2,"0") + ".jpg";
+  document.getElementById("lbcount").textContent = "Photo " + (cur+1) + " of " + PHOTOS.length;
+}
+function openLb(i){ show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+document.getElementById("lbclose").addEventListener("click", closeLb);
+document.getElementById("lbprev").addEventListener("click", () => show(cur - 1));
+document.getElementById("lbnext").addEventListener("click", () => show(cur + 1));
+lbdl.addEventListener("click", (e) => { e.preventDefault(); const fake = {preventDefault(){}, target: null}; saveFile(fake, lbdl.dataset.url, lbdl.dataset.name).then(() => {}); 
+  if (!(matchMedia("(pointer: coarse)").matches && navigator.canShare)) { const a = document.createElement("a"); a.href = lbdl.dataset.url; a.download = lbdl.dataset.name; document.body.appendChild(a); a.click(); a.remove(); } });
+document.addEventListener("keydown", (e) => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+let tx = null;
+lb.addEventListener("touchstart", (e) => { tx = e.changedTouches[0].clientX; }, {passive: true});
+lb.addEventListener("touchend", (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; }, {passive: true});
+</script>
+</body>
+</html>
