@@ -51,7 +51,7 @@ events:
   heading: Come say hello.
   intro: Meet the club, bring the kids to play, and hear what's coming next.
   note: New events go up on our [Facebook page] first.
-  empty: No events on the calendar right now. New ones are posted on our Facebook page first.
+  empty: No events on the calendar right now.
   details_button: Details
   list:
   - title: Launch Party

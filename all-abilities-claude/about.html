@@ -1,4 +1,5 @@
 ---
+layout: aasc
 ---
 {%- assign c = site.data.aasc.site.club -%}{%- assign p = site.data.aasc.about -%}{%- assign sp = site.data.aasc.programs -%}{%- include aasc/lineup.html -%}{%- assign page_title = p.page.tab_title | escape -%}{%- assign page_desc = p.page.description | escape -%}<!doctype html>
 <html lang="en">
@@ -39,15 +40,16 @@
 {% include aasc/header.html current="about" %}
 
 <main id="main" tabindex="-1">
-  <section class="page-hero on-navy">
+  <section class="page-hero has-art on-navy">
     <div class="wrap">
+      {% include aasc/page-art.html n="buddy" %}
       <p class="kicker">{{ p.top.kicker | escape }}</p>
       <h1>{{ p.top.headline | escape }}</h1>
     </div>
   </section>
   <section class="sec">
-    <div class="wrap story">
-      {% if p.family_photo.photo and p.family_photo.photo != "" %}<div class="photo-slot has-photo"><img src="{{ p.family_photo.photo | remove_first: '/all-abilities-claude/' | remove_first: 'all-abilities-claude/' | escape }}" alt="{{ p.family_photo.description | default: 'Club photo' | escape }}" loading="lazy"></div>{% else %}<div class="photo-slot" role="img" aria-label="Space for a family photo">
+    <div class="wrap story story-follow">
+      {% if p.family_photo.photo and p.family_photo.photo != "" %}<div class="photo-slot has-photo"><img src="{{ p.family_photo.photo | remove_first: '/all-abilities-claude/' | remove_first: 'all-abilities-claude/' | replace: "'", "%27" | escape }}" alt="{{ p.family_photo.description | default: 'Club photo' | escape }}" loading="lazy"></div>{% else %}<div class="photo-slot" role="img" aria-label="Space for a family photo">
         <div class="ps-in">
           <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="34" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 14l4-6h12l4 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
           <strong>Family photo</strong>

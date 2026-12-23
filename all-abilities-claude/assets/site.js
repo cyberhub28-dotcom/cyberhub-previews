@@ -30,6 +30,12 @@
   /* forms: check, then open the visitor's email app with the message filled in */
   Array.prototype.forEach.call(document.querySelectorAll('form[data-mailto]'), function(f){
     var err = f.querySelector('.err'), done = f.querySelector('.form-done');
+    /* a highlighted box clears itself as soon as it is filled in */
+    f.addEventListener('input', function(e){
+      var el = e.target;
+      if (el.getAttribute('aria-invalid') === 'true' && el.value.trim() !== '' && (el.type !== 'email' || /.+@.+\..+/.test(el.value.trim()))) el.setAttribute('aria-invalid', 'false');
+      if (!err.hidden && !f.querySelector('[aria-invalid="true"]')) err.hidden = true;
+    });
     f.addEventListener('submit', function(e){
       e.preventDefault();
       var missing = [];
@@ -104,9 +110,16 @@
     var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text).replace(/'/g, '\u2019'); return e; }
     function parseDay(v){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
-    function showEmpty(){ evList.textContent = ''; evList.appendChild(el('p', 'ev-empty muted', evList.getAttribute('data-empty') || 'No events on the calendar right now.')); }
+    /* nothing coming up: one card that holds the message and the Facebook line together */
+    function showEmpty(){
+      var card = el('div', 'ev-none'), words = el('div'), more = document.querySelector('.ev-more');
+      card.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5V7M16 2.5V7"/></g></svg>';
+      words.appendChild(el('p', 'ev-empty', evList.getAttribute('data-empty') || 'No events on the calendar right now.'));
+      if (more) words.appendChild(more);
+      card.appendChild(words); evList.textContent = ''; evList.appendChild(card);
+    }
     fetch(evList.getAttribute('data-events'), {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(list){
       var today = new Date(); today.setHours(0,0,0,0);
       var items = (Array.isArray(list) ? list : []).map(function(e){ return {e: e, d: parseDay(e && e.date)}; })

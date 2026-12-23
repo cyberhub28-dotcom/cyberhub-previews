@@ -5,6 +5,10 @@
       <span class="brand-mark"><img src="assets/mark.webp" alt="" width="126" height="91"></span>
       <span class="brand-name">All Abilities <small>Sports Club</small></span>
     </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="mb-1" d="M3 5.5h14"/><path class="mb-2" d="M3 10h14"/><path class="mb-3" d="M3 14.5h14"/></g></svg>
+      {{ m.menu_button | default: "Menu" | escape }}
+    </button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         <li><a href="programs.html"{% if include.current == "programs" %} aria-current="page"{% endif %}>{{ m.programs | escape }}</a></li>
@@ -17,9 +21,5 @@
       </ul>
     </nav>
     <a class="btn btn-sage btn-sm" href="get-involved.html">{{ m.register | escape }}</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      {{ m.menu_button | default: "Menu" | escape }}
-    </button>
   </div>
 </header>
