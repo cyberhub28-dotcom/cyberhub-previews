@@ -1,4 +1,5 @@
 ---
+layout: aasc
 ---
 {%- assign c = site.data.aasc.site.club -%}{%- assign p = site.data.aasc.contact -%}{%- assign sp = site.data.aasc.programs -%}{%- include aasc/lineup.html -%}{%- assign page_title = p.page.tab_title | escape -%}{%- assign page_desc = p.page.description | escape -%}<!doctype html>
 <html lang="en">
@@ -39,15 +40,16 @@
 {% include aasc/header.html current="contact" %}
 
 <main id="main" tabindex="-1">
-  <section class="page-hero on-navy">
+  <section class="page-hero has-art on-navy">
     <div class="wrap">
+      {% include aasc/page-art.html n="cheer" %}
       <p class="kicker">{{ p.top.kicker | escape }}</p>
       <h1>{{ p.top.headline | escape }}</h1>
       <p class="sub">{{ p.top.intro | escape }}</p>
     </div>
   </section>
   <section class="sec">
-    <div class="wrap two">
+    <div class="wrap two two-follow">
       <div class="panel">
         <form class="form" id="form-contact" novalidate data-mailto="{{ c.email | escape }}" data-subject="{{ p.form.email_subject | escape }}" data-missing-one="{{ p.form.missing_one | default: "One thing is missing. Please check the highlighted field." | escape }}" data-missing-many="{{ p.form.missing_many | escape }}">
           <div class="field-row">
@@ -65,7 +67,7 @@
       <aside class="panel soft">
         <h2>{{ p.email_box.heading | escape }}</h2>
         <p class="muted">{{ c.contact_person | escape }}</p>
-        <div class="copy-row"><code class="email" id="club-email">{{ c.email | escape | replace: "@", "@<wbr>" }}</code><button class="btn btn-line-dark btn-sm" type="button" id="copy-email" data-copied="{{ p.email_box.copied | escape }}" data-selected="{{ p.email_box.selected | default: "Selected" | escape }}">{{ p.email_box.copy_button | escape }}</button>
+        <div class="copy-row"><a class="email" id="club-email" href="mailto:{{ c.email | escape }}">{{ c.email | escape | replace: "@", "@<wbr>" }}</a><button class="btn btn-line-dark btn-sm" type="button" id="copy-email" data-copied="{{ p.email_box.copied | escape }}" data-selected="{{ p.email_box.selected | default: "Selected" | escape }}">{{ p.email_box.copy_button | escape }}</button>
 </div>
         <p class="muted">{{ c.area_line | escape }}</p>
         {%- capture fb_open -%}<a href="{{ c.facebook | escape }}" target="_blank" rel="noopener">{%- endcapture %}

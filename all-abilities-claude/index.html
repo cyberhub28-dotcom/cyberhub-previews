@@ -1,4 +1,5 @@
 ---
+layout: aasc
 ---
 {%- assign c = site.data.aasc.site.club -%}{%- assign p = site.data.aasc.home -%}{%- assign sp = site.data.aasc.programs -%}{%- include aasc/lineup.html -%}{%- assign page_title = p.page.tab_title | escape -%}{%- assign page_desc = p.page.description | escape -%}<!doctype html>
 <html lang="en">
@@ -75,10 +76,10 @@
   <section class="heart sec" id="story" aria-labelledby="story-h">
     <div class="wrap">
       <div class="story">
-        {% if p.story.photo and p.story.photo != "" %}<div class="photo-slot reveal has-photo"><img src="{{ p.story.photo | remove_first: '/all-abilities-claude/' | remove_first: 'all-abilities-claude/' | escape }}" alt="{{ p.story.photo_description | default: 'Club photo' | escape }}" loading="lazy"></div>{% else %}<div class="photo-slot reveal" role="img" aria-label="Space for a photo of Bennett">
+        {% if p.story.photo and p.story.photo != "" %}<div class="photo-slot reveal has-photo"><img src="{{ p.story.photo | remove_first: '/all-abilities-claude/' | remove_first: 'all-abilities-claude/' | replace: "'", "%27" | escape }}" alt="{{ p.story.photo_description | default: 'Club photo' | escape }}" loading="lazy"></div>{% else %}<div class="photo-slot reveal" role="img" aria-label="Space for a photo of Bennett">
           <div class="ps-in">
             <svg class="ps-art" viewBox="0 0 120 120" aria-hidden="true" style="--pg-buddy:#3F7D2A"><use href="#pg-buddy"/></svg>
-            <strong>Bennett's photo goes here</strong>
+            <strong>Bennett’s photo goes here</strong>
             <span>If Amber sends one, it goes up once the photo release is signed.</span>
           </div>
         </div>{% endif %}
@@ -158,6 +159,7 @@
           <h3>{{ p.gameday.programs_title | escape }}</h3>
           <p>{{ p.gameday.programs_text | escape }}</p>
           <a class="more" href="programs.html">{{ p.gameday.programs_link | escape }} <span class="arr" aria-hidden="true">→</span></a>
+          <span class="gd-art" aria-hidden="true">{% include aasc/pg.html n="wheel" cls="hello" %}</span>
         </article>
         <article class="gd-card">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="#B7CFA9"/></svg></span>
@@ -170,26 +172,27 @@
             <svg viewBox="0 0 34 34"><ellipse cx="17" cy="17" rx="15" ry="9.5" transform="rotate(-30 17 17)" fill="#7A4A2A"/><path d="M12 17h10M14 15v4M17 15v4M20 15v4" stroke="#fff" stroke-width="1.5" transform="rotate(-30 17 17)"/></svg>
           </div>
           <a class="more" href="donate.html">{{ p.gameday.donate_link | escape }} <span class="arr" aria-hidden="true">→</span></a>
+          <span class="gd-art" aria-hidden="true"><svg class="gd-heart" viewBox="0 0 32 32"><path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="#B7CFA9"/></svg>{% include aasc/pg.html n="buddy" cls="hello" %}</span>
         </article>
       </div>
     </div>
   </section>
 
-
-
   <section class="sec events-sec" id="events" aria-labelledby="events-h">
-    <div class="wrap">
+    <div class="wrap ev-grid">
       <div class="sec-head reveal">
         <p class="kicker">{{ p.events.kicker | escape }}</p>
         <h2 id="events-h">{{ p.events.heading | escape }}</h2>
         <p>{{ p.events.intro | escape }}</p>
       </div>
       {%- capture fb_open -%}<a href="{{ c.facebook | escape }}" target="_blank" rel="noopener">{%- endcapture %}
+      <div class="ev-side">
       <div class="ev-list" data-events="content/events.json" data-empty="{{ p.events.empty | escape }}" data-details="{{ p.events.details_button | escape }}"
  aria-live="polite">
         <noscript><p class="muted">{{ p.events.note | escape | replace: "[", fb_open | replace: "]", "</a>" }}</p></noscript>
       </div>
       <p class="ev-more muted">{{ p.events.note | escape | replace: "[", fb_open | replace: "]", "</a>" }}</p>
+      </div>
     </div>
   </section>
 

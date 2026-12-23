@@ -258,7 +258,7 @@ content:
     - name: empty
       label: Words when no events are coming up
       type: text
-      description: Only shows when the list is empty.
+      description: Shows in a card when nothing is coming up, with the Line under the events right below it.
     - name: details_button
       label: Button words for an event without its own
       type: string
@@ -748,9 +748,9 @@ content:
       type: text
       description: The sentence under the big headline.
   - name: join
-    label: 2. How would you like to join? (big box)
+    label: 2. How would you like to join? (two cards)
     type: object
-    description: Each sport that is Open now or Opening soon gets its own Register button here, that opens the sign-up link in Whole site, Club details.
+    description: Each sport that is Open now or Opening soon gets its own box in the left card, with its dates, fee and a Register button that opens the sign-up link in Whole site, Club details. The dates and fee come from Sports.
     fields:
     - name: heading
       label: Heading
@@ -787,19 +787,19 @@ content:
         label: Text
         type: text
       - name: line
-        label: Bold line in the box
+        label: Bold line above the button
         type: string
       - name: button
         label: Button words
         type: string
         description: It opens the volunteer form. The link is in Whole site.
   - name: side
-    label: 3. Season box on the right
+    label: 3. Sign-up reminder
     type: object
-    description: The dates, fee and spots come from Sports. The labels are in Programs, part 5.
+    description: One short line in the Sign up an athlete card. It only shows when a sport is Open now or Opening soon.
     fields:
     - name: note
-      label: Line at the bottom of the box
+      label: Reminder line
       type: text
   - name: page
     label: Browser tab and Google (rarely needed)

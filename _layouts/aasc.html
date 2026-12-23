@@ -1,0 +1,5 @@
+{%- comment -%}
+All Abilities pages pass through here once, so text typed in Pages CMS with a plain
+apostrophe (') is shown with a proper curly one. Photo addresses are protected in the pages.
+{%- endcomment -%}
+{{ content | replace: "&#39;", "&#8217;" }}

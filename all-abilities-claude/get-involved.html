@@ -1,4 +1,5 @@
 ---
+layout: aasc
 ---
 {%- assign c = site.data.aasc.site.club -%}{%- assign p = site.data.aasc.get_involved -%}{%- assign sp = site.data.aasc.programs -%}{%- include aasc/lineup.html -%}{%- assign page_title = p.page.tab_title | escape -%}{%- assign page_desc = p.page.description | escape -%}<!doctype html>
 <html lang="en">
@@ -39,59 +40,53 @@
 {% include aasc/header.html current="involved" %}
 
 <main id="main" tabindex="-1">
-  <section class="page-hero on-navy">
+  <section class="page-hero has-art on-navy">
     <div class="wrap">
+      {% include aasc/page-art.html n="flag" %}
       <p class="kicker">{{ p.top.kicker | escape }}</p>
       <h1>{{ p.top.headline | escape }}</h1>
       <p class="sub">{{ p.top.intro | escape }}</p>
     </div>
   </section>
   <section class="sec">
-    <div class="wrap{% if active_sports.size > 0 %} two{% endif %}">
-      <div class="panel">
-        <h2 class="join-h">{{ p.join.heading | escape }}</h2>
-        <div class="signups">
-          <div class="signup handoff" id="athlete">
-            <h3 class="signup-h"><svg viewBox="0 0 120 120" aria-hidden="true" style="color:#0A2342;--pg-acc:#3F7D2A"><use href="#pg-soccer"/></svg>{{ p.join.athlete.heading | escape }}</h3>
-            <p class="muted">{{ p.join.athlete.text | escape }}</p>
+    <div class="wrap">
+      <h2 class="ways-h">{{ p.join.heading | escape }}</h2>
+      <div class="ways{% if active_sports.size != 1 %} ways-own{% endif %}">
+        <article class="way handoff" id="athlete">
+          <div class="way-art" aria-hidden="true">{% include aasc/pg.html n="soccer" cls="hello" %}</div>
+          <h3>{{ p.join.athlete.heading | escape }}</h3>
+          <p class="muted">{{ p.join.athlete.text | escape }}{% if active_sports.size > 0 and p.side.note and p.side.note != "" %} {{ p.side.note | escape }}{% endif %}</p>
+{%- assign su_link = site.data.aasc.site.club.signup_link | default: "" | strip %}{% assign pay_link = site.data.aasc.site.club.payment_link | default: "" | strip %}
 {%- for x in active_sports %}
 {%- include aasc/sport-info.html x=x %}
-            <div class="ho-card" id="register-{{ si_slug }}">
-              <strong>{{ si_title | escape }}: {{ si_pill | escape }}</strong>
-              {% assign su_link = site.data.aasc.site.club.signup_link | default: "" | strip %}{% assign pay_link = site.data.aasc.site.club.payment_link | default: "" | strip %}{% if su_link != "" %}<div><a class="btn btn-navy" href="{{ su_link | escape }}" target="_blank" rel="noopener" data-form-link>{{ p.join.athlete.register_button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% if pay_link != "" %} <a class="btn btn-line-dark" href="{{ pay_link | escape }}" target="_blank" rel="noopener">{{ p.join.athlete.pay_button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% endif %}</div>{% else %}<div><a class="btn btn-navy" href="#" data-form-link aria-disabled="true">{{ p.join.athlete.register_button | escape }} <span class="arr" aria-hidden="true">↗</span></a></div>{% endif %}
-            </div>
-            {% unless su_link != "" %}<p class="ph-note"><span aria-hidden="true">✎</span><span>To confirm: the link to the club's sign-up form for {{ x.name | escape }}. This button opens it in a new tab once it's added.</span></p>{% endunless %}
+          <div class="way-box" id="register-{{ si_slug }}">
+            <span class="pill open">{{ si_pill | escape }}</span>
+            <strong>{{ si_title | escape }}</strong>
+            <dl class="sched">
+              {%- if si_signups != "" %}<div><dt>{{ sp.words.signups | escape }}</dt><dd>{{ si_signups_short | escape }}</dd></div>{% endif %}
+              {%- if si_season != "" or si_days != "" %}<div><dt>{{ sp.words.sessions | escape }}</dt><dd>{% if si_days != "" %}{{ si_days | escape }}{% if si_season != "" %}, {% endif %}{% endif %}{{ si_season_short | escape }}</dd></div>{% endif %}
+              {%- if si_fee != "" %}<div><dt>{{ sp.words.fee | escape }}</dt><dd>{{ si_fee | escape }} {{ sp.words.per_athlete | default: "per athlete" | escape }}</dd></div>{% endif %}
+              {%- if si_spots > 0 %}<div><dt>{{ sp.words.spots | escape }}</dt><dd>{{ si_spots }}</dd></div>{% endif %}
+            </dl>
+            <div class="btns">{% if su_link != "" %}<a class="btn btn-navy" href="{{ su_link | escape }}" target="_blank" rel="noopener" data-form-link><span>{{ p.join.athlete.register_button | escape }}<span class="sr"> for {{ si_title | escape }}</span></span> <span class="arr" aria-hidden="true">↗</span></a>{% if pay_link != "" %}<a class="btn btn-line-dark" href="{{ pay_link | escape }}" target="_blank" rel="noopener">{{ p.join.athlete.pay_button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% endif %}{% else %}<a class="btn btn-navy" href="#" data-form-link aria-disabled="true">{{ p.join.athlete.register_button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% endif %}</div>
+          </div>
+          {% unless su_link != "" %}<p class="ph-note"><span aria-hidden="true">✎</span><span>To confirm: the link to the club’s sign-up form for {{ x.name | escape }}. This button opens it in a new tab once it’s added.</span></p>{% endunless %}
 {%- endfor %}
 {%- if active_sports.size == 0 %}
-            <div class="ho-card"><strong>{{ p.join.athlete.none_open | default: "No sports are open for sign-ups right now. Check back soon." | escape }}</strong></div>
+          <div class="way-box"><strong>{{ p.join.athlete.none_open | default: "No sports are open for sign-ups right now. Check back soon." | escape }}</strong></div>
 {%- endif %}
+        </article>
+        <article class="way way-vol handoff" id="volunteer">
+          <div class="way-art" aria-hidden="true">{% include aasc/pg.html n="buddy" cls="hello" %}</div>
+          <h3>{{ p.join.volunteer.heading | escape }}</h3>
+          <p class="muted">{{ p.join.volunteer.text | escape }}</p>
+          <div class="way-box">
+            <strong>{{ p.join.volunteer.line | escape }}</strong>
+            <div class="btns">{% if c.volunteer_form and c.volunteer_form != "" %}<a class="btn btn-navy" href="{{ c.volunteer_form | escape }}" target="_blank" rel="noopener" data-form-link>{{ p.join.volunteer.button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% else %}<a class="btn btn-navy" href="#" data-form-link aria-disabled="true">{{ p.join.volunteer.button | escape }} <span class="arr" aria-hidden="true">↗</span></a>{% endif %}</div>
           </div>
-          <div class="signup handoff" id="volunteer">
-            <h3 class="signup-h"><svg viewBox="0 0 120 120" aria-hidden="true" style="color:#0A2342;--pg-buddy:#0287B0"><use href="#pg-buddy"/></svg>{{ p.join.volunteer.heading | escape }}</h3>
-            <p class="muted">{{ p.join.volunteer.text | escape }}</p>
-            <div class="ho-card">
-              <strong>{{ p.join.volunteer.line | escape }}</strong>
-              {% if c.volunteer_form and c.volunteer_form != "" %}<div><a class="btn btn-navy" href="{{ c.volunteer_form | escape }}" target="_blank" rel="noopener" data-form-link>{{ p.join.volunteer.button | escape }} <span class="arr" aria-hidden="true">↗</span></a></div>{% else %}<div><a class="btn btn-navy" href="#" data-form-link aria-disabled="true">{{ p.join.volunteer.button | escape }} <span class="arr" aria-hidden="true">↗</span></a></div>{% endif %}
-            </div>
-            {% unless c.volunteer_form and c.volunteer_form != "" %}<p class="ph-note"><span aria-hidden="true">✎</span><span>To confirm: the link to the club's volunteer sign-up form. This button opens it in a new tab once it's added.</span></p>{% endunless %}
-          </div>
-        </div>
+          {% unless c.volunteer_form and c.volunteer_form != "" %}<p class="ph-note"><span aria-hidden="true">✎</span><span>To confirm: the link to the club’s volunteer sign-up form. This button opens it in a new tab once it’s added.</span></p>{% endunless %}
+        </article>
       </div>
-{%- if active_sports.size > 0 %}
-      <aside class="panel dark">
-{%- for x in active_sports %}
-{%- include aasc/sport-info.html x=x %}
-        <h2>{{ si_title | escape }}</h2>
-        <dl class="sched">
-          {%- if si_signups != "" %}<div><dt>{{ sp.words.signups | escape }}</dt><dd>{{ si_signups_short | escape }}</dd></div>{% endif %}
-          {%- if si_season != "" or si_days != "" %}<div><dt>{{ sp.words.sessions | escape }}</dt><dd>{% if si_days != "" %}{{ si_days | escape }}{% if si_season != "" %}, {% endif %}{% endif %}{{ si_season_short | escape }}</dd></div>{% endif %}
-          {%- if si_fee != "" %}<div><dt>{{ sp.words.fee | escape }}</dt><dd>{{ si_fee | escape }} {{ sp.words.per_athlete | default: "per athlete" | escape }}</dd></div>{% endif %}
-          {%- if si_spots > 0 %}<div><dt>{{ sp.words.spots | escape }}</dt><dd>{{ si_spots }}</dd></div>{% endif %}
-        </dl>
-{%- endfor %}
-        <p>{{ p.side.note | escape }}</p>
-      </aside>
-{%- endif %}
     </div>
   </section>
 </main>
