@@ -791,6 +791,8 @@ html.lb-open,html.lb-open body{background:#06101F}
 .ph-art{position:absolute;right:max(var(--gut-r),4%);bottom:calc(var(--sp-7) * -1);width:248px;height:248px;color:var(--cream)}
 .ph-art::before{content:"";position:absolute;left:50%;bottom:-150px;width:330px;height:330px;margin-left:-165px;border-radius:50%;border:3px solid rgba(183,207,169,.24);background:radial-gradient(circle at 50% 35%,rgba(183,207,169,.16),rgba(183,207,169,0) 68%)}
 .ph-art .pg{position:absolute;left:0;bottom:-5.6%;width:100%;height:100%}
+/* a ball or flag can swing past the edge of its drawing without being cut off */
+:is(.ph-art,.gd-art,.way-art,.panel-art) .pg{overflow:visible}
 .pg-wheel{--drop:-4%}
 .ph-art .pg-wheel{bottom:var(--drop)}
 .ph-art .pg-flag{bottom:-10%}
